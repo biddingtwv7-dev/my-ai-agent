@@ -1,0 +1,16 @@
+import requests
+
+def chat_with_ai(message):
+    # Free Hugging Face API use kar rahe hain
+    API_URL = "https://api-inference.huggingface.co/models/facebook/blenderbot-400M-distill"
+    
+    response = requests.post(API_URL, json={"inputs": message})
+    return response.json()
+
+# Test karein
+while True:
+    user_input = input("Aap: ")
+    if user_input.lower() == 'exit':
+        break
+    reply = chat_with_ai(user_input)
+    print("AI:", reply)
